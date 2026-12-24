@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-231759-FEC4-FiniteOvergroupWithOneConjugacyClassPerType",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "94d767218a37ccde9d1dd3dc271d4dcc8dd1e58867098a8f21542c2c7e91b6a4",
+      "source": {
+        "revision": "33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
+        "path": "README.md",
+        "sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118",
+        "authors": [
+          "Daniel Sebald"
+        ],
+        "locator": "MathOverflow question 423065, revision one, sole paragraph",
+        "prior_credit": "Daniel Sebald posed the question. Igor Dolinka and Robert D. Gray recall Philip Hall’s result for the universal locally finite group."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be nonisomorphic finite groups. Is there always a finite group $G$ of order greater than $\\max\\{|A|,|B|\\}$ such that, for each $X\\in\\{A,B\\}$, $G$ contains at least one subgroup isomorphic to $X$ and all subgroups of that type are conjugate in $G$?",
+          "title": "One conjugacy class of subgroups for each of two prescribed finite groups",
+          "value": "The question asks whether one finite group can make every copy of each prescribed type conjugate to a representative of that type."
+        },
+        "zh": {
+          "statement": "设 $A,B$ 是两个不同构的有限群。是否总存在阶大于 $\\max\\{|A|,|B|\\}$ 的有限群 $G$，使得对每个 $X\\in\\{A,B\\}$，$G$ 中至少有一个与 $X$ 同构的子群，且这些子群在 $G$ 中彼此共轭？",
+          "title": "能否在同一有限群中让两种给定的子群各自恰好组成一个共轭类？",
+          "value": "它要求在同一个有限群中，为两种给定的子群各找到一个代表，使每个同类型的子群都与该代表共轭。"
+        }
+      }
+    }
+  }
 }
