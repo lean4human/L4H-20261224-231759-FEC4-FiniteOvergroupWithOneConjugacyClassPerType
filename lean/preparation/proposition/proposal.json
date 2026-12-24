@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "two nonisomorphic finite groups",
+      "id": "groups",
+      "lean_fragment": "∀ (A B : Type) [Group A] [Group B] [Finite A] [Finite B]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonisomorphic",
+      "id": "distinct",
+      "lean_fragment": "¬ Nonempty (A ≃* B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a larger finite group",
+      "id": "ambient",
+      "lean_fragment": "∃ (G : Type) (_ : Group G) (_ : Finite G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "larger",
+      "id": "larger",
+      "lean_fragment": "Nat.card A < Nat.card G ∧ Nat.card B < Nat.card G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subgroups isomorphic to each",
+      "id": "existence",
+      "lean_fragment": "∃ H : Subgroup G, Nonempty (A ≃* H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly one conjugacy class",
+      "id": "class",
+      "lean_fragment": "∀ K : Subgroup G, Nonempty (A ≃* K) →\n      ∃ g : G, ∀ x : G, x ∈ H ↔ g * x * g⁻¹ ∈ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to each",
+      "id": "both",
+      "lean_fragment": "oneSubgroupClass A G ∧ oneSubgroupClass B G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
+  "reading": {
+    "en": {
+      "contribution": "The same finite group must contain both types and conjugate every copy of each type to a chosen representative. Merely embedding the two groups gives no control over other copies.",
+      "credit": "Daniel Sebald posed the question. Igor Dolinka and Robert D. Gray recall Philip Hall’s result for the universal locally finite group.",
+      "motivation": "Hall’s universal locally finite group contains every finite group and conjugates any two isomorphic finite subgroups. It is infinite. What can a finite group achieve if only two types are specified?",
+      "statement": "Let $A$ and $B$ be nonisomorphic finite groups. Is there always a finite group $G$ of order greater than $\\max\\{|A|,|B|\\}$ such that, for each $X\\in\\{A,B\\}$, $G$ contains at least one subgroup isomorphic to $X$ and all subgroups of that type are conjugate in $G$?",
+      "title": "One conjugacy class of subgroups for each of two prescribed finite groups"
+    },
+    "zh": {
+      "contribution": "同一个有限群既要容纳两种类型的子群，又要使每一类中的所有子群都与选定的代表共轭。仅给出两个嵌入无法控制其他同构子群。",
+      "credit": "问题由 Daniel Sebald 提出。Igor Dolinka 和 Robert D. Gray 在论文中回顾了 Philip Hall 关于泛局部有限群的结果。",
+      "motivation": "Hall 的泛局部有限群包含所有有限群，且其中同构的有限子群都共轭。这个群是无限群。若只指定两种类型，有限群能否做到这一点？",
+      "statement": "设 $A,B$ 是两个不同构的有限群。是否总存在阶大于 $\\max\\{|A|,|B|\\}$ 的有限群 $G$，使得对每个 $X\\in\\{A,B\\}$，$G$ 中至少有一个与 $X$ 同构的子群，且这些子群在 $G$ 中彼此共轭？",
+      "title": "能否在同一有限群中让两种给定的子群各自恰好组成一个共轭类？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-231759-FEC4-FiniteOvergroupWithOneConjugacyClassPerType",
+  "review_scope": {
+    "boundary_cases": "The two groups can have the same order but cannot be isomorphic. Larger is read as strictly greater in order than each input. The representative test requires a nonempty class for each type.",
+    "correspondence": {
+      "conclusion": "One finite group of strictly larger order than each input realizes both required conjugacy classes.",
+      "correspondence": "Conjugation by a fixed group element is a bijection. The membership equivalence therefore says that it carries the representative subgroup onto the tested subgroup. This gives exactly one orbit since the representative is required to exist. The predicate is used twice with the same ambient group. The strict bound on the maximum amounts to the two strict inequalities in the target.",
+      "definitions": "A multiplicative equivalence witnesses an abstract isomorphism. For a fixed input group the predicate chooses a subgroup isomorphic to it, then tests every subgroup of the same type.",
+      "hypotheses": "Two subgroups $H,K$ of $G$ are conjugate if $K=gHg^{-1}$ for some $g\\in G$. Embeddings with the same image count as one subgroup. No restriction is placed on any other isomorphism type.",
+      "reviewer": "site-review-Z93XGbwGB1xQyBEBd0BNqVajC4p7A7Butuqf_lQIMnk",
+      "scope": "The requested construction is expressed by existence for every input pair. The statement requires neither an algorithm nor a specified generating set. No compatibility between embeddings is assumed.",
+      "source_statement": "Let $A$ and $B$ be nonisomorphic finite groups. Is there always a finite group $G$ of order greater than $\\max\\{|A|,|B|\\}$ such that, for each $X\\in\\{A,B\\}$, $G$ contains at least one subgroup isomorphic to $X$ and all subgroups of that type are conjugate in $G$?"
+    },
+    "dependencies": "Mathlib subgroups, multiplicative equivalences, finite types and natural cardinality. Conjugation is written using multiplication and inverse.",
+    "domains": "All finite groups, including the trivial group. Both inputs and the common ambient group have finite carriers. Each finite group has a representative in the indicated universe.",
+    "nonvacuity": "The trivial group and a cyclic group of order two give a pair of distinct types. The statement allows any additional types in the ambient group.",
+    "preparer": "site-publication-33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
+    "reviewer": "site-review-Z93XGbwGB1xQyBEBd0BNqVajC4p7A7Butuqf_lQIMnk",
+    "source_sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118",
+    "target_digest": "94d767218a37ccde9d1dd3dc271d4dcc8dd1e58867098a8f21542c2c7e91b6a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Sebald"
+    ],
+    "locator": "MathOverflow question 423065, revision one, sole paragraph",
+    "path": "README.md",
+    "prior_credit": "Daniel Sebald posed the question. Igor Dolinka and Robert D. Gray recall Philip Hall’s result for the universal locally finite group.",
+    "revision": "33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
+    "sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118"
+  },
+  "source_digest": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118",
+  "sources": {
+    "README.md": {
+      "sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Subgroup.Basic\nimport Mathlib.Algebra.Group.Equiv.Defs\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef oneSubgroupClass (A G : Type) [Group A] [Group G] : Prop :=\n  ∃ H : Subgroup G, Nonempty (A ≃* H) ∧\n    ∀ K : Subgroup G, Nonempty (A ≃* K) →\n      ∃ g : G, ∀ x : G, x ∈ H ↔ g * x * g⁻¹ ∈ K\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A B : Type) [Group A] [Group B] [Finite A] [Finite B],\n    ¬ Nonempty (A ≃* B) →\n    ∃ (G : Type) (_ : Group G) (_ : Finite G),\n      Nat.card A < Nat.card G ∧ Nat.card B < Nat.card G ∧\n      oneSubgroupClass A G ∧ oneSubgroupClass B G\n",
+    "state": "preparing",
+    "target_digest": "94d767218a37ccde9d1dd3dc271d4dcc8dd1e58867098a8f21542c2c7e91b6a4"
+  },
+  "target_id": "proposition"
+}
