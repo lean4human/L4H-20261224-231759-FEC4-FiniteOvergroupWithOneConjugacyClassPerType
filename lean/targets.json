@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "94d767218a37ccde9d1dd3dc271d4dcc8dd1e58867098a8f21542c2c7e91b6a4",
-      "source": {
-        "revision": "33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
-        "path": "README.md",
-        "sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118",
-        "authors": [
-          "Daniel Sebald"
-        ],
-        "locator": "MathOverflow question 423065, revision one, sole paragraph",
-        "prior_credit": "Daniel Sebald posed the question. Igor Dolinka and Robert D. Gray recall Philip Hall’s result for the universal locally finite group."
-      },
       "reading": {
         "en": {
           "statement": "Let $A$ and $B$ be nonisomorphic finite groups. Is there always a finite group $G$ of order greater than $\\max\\{|A|,|B|\\}$ such that, for each $X\\in\\{A,B\\}$, $G$ contains at least one subgroup isomorphic to $X$ and all subgroups of that type are conjugate in $G$?",
@@ -35,7 +23,43 @@
           "title": "能否在同一有限群中让两种给定的子群各自恰好组成一个共轭类？",
           "value": "它要求在同一个有限群中，为两种给定的子群各找到一个代表，使每个同类型的子群都与该代表共轭。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The two groups can have the same order but cannot be isomorphic. Larger is read as strictly greater in order than each input. The representative test requires a nonempty class for each type.",
+        "correspondence": {
+          "conclusion": "One finite group of strictly larger order than each input realizes both required conjugacy classes.",
+          "correspondence": "Conjugation by a fixed group element is a bijection. The membership equivalence therefore says that it carries the representative subgroup onto the tested subgroup. This gives exactly one orbit since the representative is required to exist. The predicate is used twice with the same ambient group. The strict bound on the maximum amounts to the two strict inequalities in the target.",
+          "definitions": "A multiplicative equivalence witnesses an abstract isomorphism. For a fixed input group the predicate chooses a subgroup isomorphic to it, then tests every subgroup of the same type.",
+          "hypotheses": "Two subgroups $H,K$ of $G$ are conjugate if $K=gHg^{-1}$ for some $g\\in G$. Embeddings with the same image count as one subgroup. No restriction is placed on any other isomorphism type.",
+          "reviewer": "site-review-Z93XGbwGB1xQyBEBd0BNqVajC4p7A7Butuqf_lQIMnk",
+          "scope": "The requested construction is expressed by existence for every input pair. The statement requires neither an algorithm nor a specified generating set. No compatibility between embeddings is assumed.",
+          "source_statement": "Let $A$ and $B$ be nonisomorphic finite groups. Is there always a finite group $G$ of order greater than $\\max\\{|A|,|B|\\}$ such that, for each $X\\in\\{A,B\\}$, $G$ contains at least one subgroup isomorphic to $X$ and all subgroups of that type are conjugate in $G$?"
+        },
+        "dependencies": "Mathlib subgroups, multiplicative equivalences, finite types and natural cardinality. Conjugation is written using multiplication and inverse.",
+        "domains": "All finite groups, including the trivial group. Both inputs and the common ambient group have finite carriers. Each finite group has a representative in the indicated universe.",
+        "evidence": {
+          "audit_sha256": "bdd6ee1c35bf4233a89f067941c8d73cb9230bfa50b63e72b9e794eeb538ab95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d82da3e6ce5bb2cb566dd23f58b2dd5db00e8bdb79529127100a2f4cd1fdd98"
+        },
+        "nonvacuity": "The trivial group and a cyclic group of order two give a pair of distinct types. The statement allows any additional types in the ambient group.",
+        "preparer": "site-publication-33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
+        "reviewer": "site-review-Z93XGbwGB1xQyBEBd0BNqVajC4p7A7Butuqf_lQIMnk",
+        "source_sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118",
+        "target_digest": "94d767218a37ccde9d1dd3dc271d4dcc8dd1e58867098a8f21542c2c7e91b6a4"
+      },
+      "source": {
+        "authors": [
+          "Daniel Sebald"
+        ],
+        "locator": "MathOverflow question 423065, revision one, sole paragraph",
+        "path": "README.md",
+        "prior_credit": "Daniel Sebald posed the question. Igor Dolinka and Robert D. Gray recall Philip Hall’s result for the universal locally finite group.",
+        "revision": "33cb7f9daf0c6790b4304c385f0fcdcebe57dd4c",
+        "sha256": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118"
+      },
+      "state": "ready",
+      "target_digest": "94d767218a37ccde9d1dd3dc271d4dcc8dd1e58867098a8f21542c2c7e91b6a4"
     }
   }
 }
