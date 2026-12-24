@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group is allowed as either input, and the groups may have equal cardinalities.",
+      "clause": "groups",
+      "conclusion": "The ambient finite group may depend on both inputs but must satisfy the condition for each of them.",
+      "definitions": "A finite group consists of a carrier, its multiplication, identity and inverses, with the usual group laws.",
+      "dependencies": "A group on a finite carrier has a representative on a finite ordinal by transport of structure.",
+      "hypotheses": "Each carrier is finite, and the two independently chosen group instances can even be given on the same finite set.",
+      "nonvacuity": "Two cyclic groups of orders two and three are eligible because their orders rule out an isomorphism.",
+      "quantifiers": "The outer quantifiers range over every pair of groups with finite carriers and group structures.",
+      "scope_and_credit": "Daniel Sebald quantifies over both prescribed group types in the single question of the fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal order does not force isomorphism, as with the cyclic group of order four and the Klein four group.",
+      "clause": "distinct",
+      "conclusion": "The conclusion is only required once the two subgroup types are known to be distinct.",
+      "definitions": "A multiplicative equivalence expresses abstract isomorphism, independent of what set carries either group.",
+      "dependencies": "The underlying bijection of a multiplicative equivalence preserves finite cardinality.",
+      "hypotheses": "The premise says that the type of multiplicative equivalences between the two inputs is empty.",
+      "nonvacuity": "Cyclic groups of orders two and three meet the premise through invariance of cardinality under equivalence.",
+      "quantifiers": "The nonisomorphism implication guards the entire existence claim for the pair of groups.",
+      "scope_and_credit": "The original wording explicitly says nonisomorphic. The formal guard preserves this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hall's universal locally finite group contains every type but is infinite, so it cannot serve as the witness.",
+      "clause": "ambient",
+      "conclusion": "The ambient witness is finite and contains representatives of both required conjugacy classes.",
+      "definitions": "The group instance supplied in the ambient witness is used for multiplication, inverses and subgroup predicates.",
+      "dependencies": "The finite-cardinality conditions on the input and output carriers ensure natural-valued group orders.",
+      "hypotheses": "A different witness may be used for each input pair, but both subgroup conditions share the same witness.",
+      "nonvacuity": "A cyclic group of order six serves for the sample inputs of orders two and three.",
+      "quantifiers": "The witness is one existential carrier together with a group structure and evidence of its finiteness.",
+      "scope_and_credit": "Hall's result is background, described by Dolinka and Gray, while the finite common ambient requirement is Sebald's question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An ambient group equal in order to either input does not meet the strict comparison.",
+      "clause": "larger",
+      "conclusion": "A group strictly larger than each input is precisely one whose order exceeds their maximum.",
+      "definitions": "The natural cardinal of a finite carrier expresses its order, regardless of choice of enumeration.",
+      "dependencies": "No algebraic argument is needed for the comparison with the maximum beyond the order laws on natural numbers.",
+      "hypotheses": "The source says larger, captured by requiring strict inequality with respect to each input.",
+      "nonvacuity": "The sample order six is strictly above both input orders two and three.",
+      "quantifiers": "The two strict order inequalities apply to the same ambient witness selected after the input pair.",
+      "scope_and_credit": "The order conditions make the word larger in the original paragraph explicit without fixing an ambient order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the trivial group only the subgroup containing the identity alone is eligible.",
+      "clause": "existence",
+      "conclusion": "Each type gets at least one subgroup, so the subsequent uniqueness condition does not hold vacuously.",
+      "definitions": "A subgroup is a subset closed under the indicated group operations. Its carrier represents its image in the ambient group.",
+      "dependencies": "The subgroup carrier has a canonical induced group structure. A multiplicative equivalence records membership in the abstract type.",
+      "hypotheses": "Nonemptiness of the isomorphism type between the input and representative ensures the intended subgroup type exists.",
+      "nonvacuity": "In the additive group of integers modulo six, the sole order-two subgroup consists of zero and three.",
+      "quantifiers": "For each required type a representative subgroup is existentially chosen before quantifying over its conjugates.",
+      "scope_and_credit": "The original phrasing exactly one conjugacy class entails existence of a subgroup representative for each input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity element of the ambient group witnesses conjugacy of the representative with itself.",
+      "clause": "class",
+      "conclusion": "The two-way element membership test forces the conjugated representative to equal the selected subgroup.",
+      "definitions": "Conjugation sends an ambient element to its product with the indicated conjugator and inverse on opposite sides.",
+      "dependencies": "The inverse conjugation is the map using the inverse conjugator. It guarantees surjectivity onto the subgroup in the membership test.",
+      "hypotheses": "The premise of this test is abstract isomorphism to the chosen input. Subgroups of other types are unrestricted.",
+      "nonvacuity": "In the abelian order-six example conjugation is trivial, and each relevant type has only one subgroup.",
+      "quantifiers": "Every subgroup of the prescribed type is compared against its representative. A conjugating element may depend on that subgroup.",
+      "scope_and_credit": "The source asks for conjugacy of subgroups as sets, without requiring every isomorphism of their elements to be realized.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One type may be trivial, leaving only the other type as a potentially restrictive conjugacy condition.",
+      "clause": "both",
+      "conclusion": "Both uniqueness requirements must hold in a common finite group, beyond having individually suitable overgroups.",
+      "definitions": "The conjunction asks for one nonempty orbit per type, each determined by the type of its representative.",
+      "dependencies": "Transitivity of conjugacy follows by composing ambient conjugations. Thus one representative test gives one orbit.",
+      "hypotheses": "The input types are different by the outer guard, so a representative of one is never also of the other.",
+      "nonvacuity": "In the sample the size-two subgroup is the residues zero and three, while the size-three subgroup is zero, two and four.",
+      "quantifiers": "The two instances of the class predicate occur under a single existential choice of ambient group.",
+      "scope_and_credit": "The words to each conclude the only source paragraph. The later comments discuss a test case and do not add another task to this edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d82da3e6ce5bb2cb566dd23f58b2dd5db00e8bdb79529127100a2f4cd1fdd98",
+  "repository": "lean4human/L4H-20261224-231759-FEC4-FiniteOvergroupWithOneConjugacyClassPerType",
+  "reviewer_operation": "site-review-Z93XGbwGB1xQyBEBd0BNqVajC4p7A7Butuqf_lQIMnk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole paragraph asks one universal existence question. The two independently quantified finite input groups are guarded by nonisomorphism. One strictly larger finite witness contains both types. Each corresponding representative exists and every subgroup of that type is its conjugate. This preserves the full source question and all its quantifiers.",
+  "source_digest": "376f210601eeb18fec46818fcc9943e7bf78b6d8d529cba5526deb3a0c0e9118",
+  "target_id": "proposition"
+}
